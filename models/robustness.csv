@@ -1,0 +1,22 @@
+model,test,accuracy,precision,recall,f1,false_alarm_rate,missed,false_alarms,pr_auc,samples
+Random Forest,encoded (unseen encodings),0.9967,1.0,0.9911,0.9955,0.0,14.0,0.0,0.9988,
+Random Forest,alert() swapped for other actions,1.0,,1.0,,,0.0,,,1410.0
+Random Forest,real site code (false alarms),1.0,,,,0.0,,0.0,,1852.0
+Extra Trees,encoded (unseen encodings),0.9965,0.9994,0.9911,0.9952,0.0004,14.0,1.0,0.9987,
+Extra Trees,alert() swapped for other actions,1.0,,1.0,,,0.0,,,1410.0
+Extra Trees,real site code (false alarms),1.0,,,,0.0,,0.0,,1852.0
+XGBoost,encoded (unseen encodings),0.9981,1.0,0.9949,0.9974,0.0,8.0,0.0,0.9987,
+XGBoost,alert() swapped for other actions,1.0,,1.0,,,0.0,,,1410.0
+XGBoost,real site code (false alarms),1.0,,,,0.0,,0.0,,1852.0
+Logistic Regression,encoded (unseen encodings),0.9934,0.9942,0.9879,0.9911,0.0034,19.0,9.0,0.998,
+Logistic Regression,alert() swapped for other actions,0.9993,,0.9993,,,1.0,,,1410.0
+Logistic Regression,real site code (false alarms),1.0,,,,0.0,,0.0,,1852.0
+SGD,encoded (unseen encodings),0.9906,0.9879,0.9866,0.9873,0.0071,21.0,19.0,0.9939,
+SGD,alert() swapped for other actions,1.0,,1.0,,,0.0,,,1410.0
+SGD,real site code (false alarms),0.9995,,,,0.0005,,1.0,,1852.0
+Naive Bayes,encoded (unseen encodings),0.9722,0.9654,0.9593,0.9623,0.0202,64.0,54.0,0.9861,
+Naive Bayes,alert() swapped for other actions,0.9993,,0.9993,,,1.0,,,1410.0
+Naive Bayes,real site code (false alarms),0.9968,,,,0.0032,,6.0,,1852.0
+Stacking ensemble,encoded (unseen encodings),0.9974,0.9994,0.9936,0.9965,0.0004,10.0,1.0,0.9988,
+Stacking ensemble,alert() swapped for other actions,1.0,,1.0,,,0.0,,,1410.0
+Stacking ensemble,real site code (false alarms),1.0,,,,0.0,,0.0,,1852.0

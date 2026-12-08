@@ -1,0 +1,66 @@
+{
+ "model": "IsolationForest",
+ "n_estimators": 300,
+ "threshold": -0.637,
+ "max_false_alarms": 0.02,
+ "min_requests": 3,
+ "consecutive": 2,
+ "seed": 42,
+ "features": [
+  "requests_1m",
+  "requests_5m",
+  "unique_paths_2m",
+  "unique_parameters",
+  "not_found_ratio",
+  "sensitive_path_count",
+  "parameter_variation",
+  "suspicious_input_count",
+  "method_diversity",
+  "path_entropy",
+  "suspicious_ratio",
+  "max_tests_one_param",
+  "sensitive_ratio"
+ ],
+ "traffic": "simulated",
+ "train_sessions_normal": 1050,
+ "validation_sessions": 825,
+ "train_snapshots": 16625,
+ "evaluation": [
+  {
+   "traffic": "normal visitors (held out)",
+   "sessions": 225,
+   "flagged": 5,
+   "rate": 0.0222,
+   "median_requests_to_flag": null
+  },
+  {
+   "traffic": "attacker: scanner",
+   "sessions": 150,
+   "flagged": 150,
+   "rate": 1.0,
+   "median_requests_to_flag": 9.0
+  },
+  {
+   "traffic": "attacker: stealth_scout",
+   "sessions": 150,
+   "flagged": 150,
+   "rate": 1.0,
+   "median_requests_to_flag": 9.0
+  },
+  {
+   "traffic": "attacker: slow_tester",
+   "sessions": 150,
+   "flagged": 150,
+   "rate": 1.0,
+   "median_requests_to_flag": 4.0
+  },
+  {
+   "traffic": "attacker: browse_then_probe",
+   "sessions": 150,
+   "flagged": 147,
+   "rate": 0.98,
+   "median_requests_to_flag": 11.0
+  }
+ ],
+ "note": "the threshold is chosen on separate validation traffic; the evaluation is on test traffic never used for any choice. A session is flagged only when unusual on 2 consecutive requests."
+}

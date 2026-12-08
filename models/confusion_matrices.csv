@@ -1,0 +1,8 @@
+subset,samples,attacks,safe,TP,TN,FP,FN,accuracy,precision,recall,false_alarm_rate
+All test samples,4247,1571,2676,1566,2676,0,5,0.9988226983753238,1.0,0.9968173138128581,0.0
+Payload test (Kaggle + curated),2395,1571,824,1566,824,0,5,0.9979123173277662,1.0,0.9968173138128581,0.0
+"Real website code (all, unseen projects)",1852,0,1852,0,1852,0,0,1.0,,,0.0
+  of which live websites,44,0,44,0,44,0,0,1.0,,,0.0
+  of which open-source libraries,1808,0,1808,0,1808,0,0,1.0,,,0.0
+Re-encoded test samples,4247,1571,2676,1564,2675,1,7,0.998116317400518,0.9993610223642172,0.9955442393380013,0.0003736920777279522
+Attacks with changed actions,1410,1410,0,1410,0,0,0,1.0,1.0,1.0,

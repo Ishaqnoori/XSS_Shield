@@ -1,0 +1,9 @@
+# scikit-learn and xgboost are pinned: the saved models in models/ must be loaded by the version that wrote them.
+flask>=3.1
+requests>=2.32
+beautifulsoup4>=4.12
+scikit-learn==1.9.1
+xgboost==3.4.1
+pandas>=2.2
+numpy>=2.0
+joblib>=1.4

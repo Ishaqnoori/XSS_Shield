@@ -1,0 +1,4 @@
+method,accuracy,precision,recall,f1
+A. Base-paper method (CountVectorizer + RF),0.9822,0.9755,0.9986,0.9869
+B. XSS Shield features + RF,0.9963,0.9982,0.9964,0.9973
+C. XSS Shield stacking ensemble,0.9966,0.9982,0.9968,0.9975

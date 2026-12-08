@@ -1,0 +1,151 @@
+site,reached,verdict,segments,malicious,uncertain,fetch_ms,detect_ms,error
+https://rbi.org.in/,True,clean,30,0,0,2462,587,
+https://ignou.ac.in/,True,clean,7,0,0,3681,91,
+https://hindutamil.in/,True,clean,32,0,0,3405,1067,
+https://cbseit.in/,False,,,,,1536,,The website answered with error 503.
+https://tamilglitz.in/,True,clean,16,0,0,1791,288,
+https://dpbossnet.co.in/,True,clean,2,0,0,5965,181,
+https://tipsguru.in/,True,clean,12,0,0,2249,54,
+https://indianvisaonline.gov.in/,False,,,,,19719,,The website took too long to answer. Try again or check the address.
+https://kalyanchart.co.in/,True,clean,9,0,0,4701,637,
+https://gebyardominus.com.in/,True,clean,22,0,0,12984,342,
+https://filmiy.in/,False,,,,,500,,The host name 'filmiy.in' could not be found.
+https://mwsolutions.in/,False,,,,,348,,The host name 'mwsolutions.in' could not be found.
+https://gettyimages.in/,False,,,,,1311,,The website answered with error 403.
+https://futureskillsprime.in/,True,clean,9,0,0,2960,405,
+https://digitalgujarat.gov.in/,True,clean,24,0,0,2705,78,
+https://igrsup.gov.in/,True,clean,0,0,0,2180,0,
+https://joinindianarmy.nic.in/,True,clean,4,0,0,2904,12,
+https://delhigovt.nic.in/,False,,,,,1518,,"Could not connect to this website. Check the address, and that the site is running."
+https://admissions.nic.in/,True,clean,1,0,0,1456,154,
+https://edustud.nic.in/,True,clean,3,0,0,1416,16,
+https://pfms.nic.in/,False,,,,,15142,,The website took too long to answer. Try again or check the address.
+https://poshanabhiyaan.gov.in/,True,clean,5,0,0,1366,4,
+https://indianrailways.gov.in/,True,clean,27,0,0,1425,293,
+https://juspay.in/,True,clean,41,0,0,3751,498,
+https://passportindia.gov.in/,True,clean,0,0,0,2964,2,
+https://eschoolapp.in/,True,clean,6,0,0,1903,283,
+https://thewire.in/,True,clean,8,0,0,1794,210,
+https://crackle.co.in/,True,clean,26,0,0,2715,293,
+https://zohopublic.in/,False,,,,,1290,,The website answered with error 401.
+https://brainly.in/,False,,,,,1380,,The website answered with error 403.
+https://sweatco.in/,True,clean,5,0,0,1689,213,
+https://dailyhunt.in/,True,clean,7,0,0,1407,414,
+https://thebase.in/,True,clean,9,0,0,3320,269,
+https://fssai.gov.in/,True,clean,0,0,0,1374,2,
+https://odisha.gov.in/,True,clean,3,0,0,3353,285,
+https://strip2.in/,True,clean,2,0,0,4368,49,
+https://sci.gov.in/,True,clean,14,0,0,2338,274,
+https://licindia.in/,True,clean,60,0,0,1066,494,
+https://nptel.ac.in/,True,clean,2,0,0,1249,224,
+https://hostgator.in/,True,clean,48,0,0,2131,447,
+https://glassdoor.co.in/,True,clean,10,0,0,4099,435,
+https://ecourts.gov.in/,True,clean,26,0,0,3240,318,
+https://pharmeasy.in/,True,clean,30,0,0,1330,713,
+https://iitm.ac.in/,True,clean,3,0,0,1662,270,
+https://foundit.in/,False,,,,,2365,,The website answered with error 403.
+https://cbse.gov.in/,True,clean,0,0,0,2323,5,
+https://google.in/,True,clean,10,0,0,3694,304,
+https://allen.in/,False,,,,,1263,,The website answered with error 404.
+https://magicpin.in/,True,clean,64,0,0,1390,523,
+https://businessinsider.in/,False,,,,,301,,The host name 'businessinsider.in' could not be found.
+https://cgg.gov.in/,True,clean,8,0,0,2969,56,
+https://swayam.gov.in/,True,clean,3,0,0,1202,45,
+https://nkn.in/,False,,,,,2456,,"Could not connect to this website. Check the address, and that the site is running."
+https://boyfriendtv.in/,True,clean,36,0,0,3293,553,
+https://popt.in/,True,clean,33,0,0,3983,596,
+https://myvi.in/,True,clean,44,0,0,2838,286,
+https://scroll.in/,True,clean,11,0,0,2019,232,
+https://jk.gov.in/,False,,,,,15148,,The website took too long to answer. Try again or check the address.
+https://mygov.in/,True,clean,34,0,0,2249,246,
+https://nios.ac.in/,True,clean,32,0,0,1388,357,
+https://audible.in/,True,clean,22,0,0,3115,633,
+https://theweek.in/,False,,,,,1306,,The website answered with error 403.
+https://mycorporator.in/,True,clean,18,0,0,3448,374,
+https://mahadiscom.in/,True,clean,67,0,0,11474,720,
+https://csccloud.in/,False,,,,,2624,,The website answered with error 503.
+https://livelaw.in/,True,clean,52,0,0,2903,1105,
+https://shadowfax.in/,True,clean,23,0,0,1231,114,
+https://sebi.gov.in/,True,clean,23,0,0,2582,45,
+https://altin.in/,True,clean,30,0,0,2085,286,
+https://haryana.gov.in/,True,clean,11,0,0,14449,273,
+https://sancharsaathi.gov.in/,True,clean,6,0,0,1720,685,
+https://mphc.gov.in/,False,,,,,3204,,"Could not connect to this website. Check the address, and that the site is running."
+https://logme.in/,False,,,,,7325,,The website answered with error 403.
+https://redecanais.in/,False,,,,,1644,,The website answered with error 403.
+https://rtionline.gov.in/,True,clean,15,0,0,1432,19,
+https://libas.in/,True,clean,88,0,0,3931,2802,
+https://crsorgi.gov.in/,True,clean,5,0,0,3273,188,
+https://guidely.in/,True,clean,4,0,0,1410,183,
+https://oliveboard.in/,True,clean,50,0,0,3044,557,
+https://jockey.in/,True,clean,400,0,0,4203,1935,
+https://patnahighcourt.gov.in/,False,,,,,3001,,"Could not connect to this website. Check the address, and that the site is running."
+https://bsnl.in/,False,,,,,15044,,The website took too long to answer. Try again or check the address.
+https://digio.in/,True,clean,8,0,0,2938,392,
+https://tracktor.in/,False,,,,,15144,,The website took too long to answer. Try again or check the address.
+https://serviceonline.gov.in/,False,,,,,2948,,"Could not connect to this website. Check the address, and that the site is running."
+https://ksrtc.in/,True,clean,49,0,0,1666,725,
+https://vcourts.gov.in/,True,clean,26,0,0,3476,78,
+https://vplink.in/,True,clean,3,0,0,1838,33,
+https://pmvidyalaxmi.co.in/,True,clean,27,0,0,1942,81,
+https://igotkarmayogi.gov.in/,True,clean,3,0,0,1745,3,
+https://betswiz.in/,True,clean,2,0,0,1701,3,
+https://tnstc.in/,True,clean,24,0,0,5940,339,
+https://zardfilm.in/,True,clean,14,0,0,5610,505,
+https://sbm.gov.in/,True,clean,17,0,0,3966,217,
+https://gsrtc.in/,True,clean,0,0,0,1470,1,
+https://cg.nic.in/,False,,,,,2558,,"Could not connect to this website. Check the address, and that the site is running."
+https://saralharyana.gov.in/,True,clean,16,0,0,1383,131,
+https://mpez.co.in/,True,clean,10,0,0,2274,347,
+https://espn.in/,False,,,,,4477,,Too many redirects (more than 5).
+https://parivahan.nic.in/,False,,,,,255,,The host name 'parivahan.nic.in' could not be found.
+https://cga.gov.in/,True,clean,50,0,0,3672,326,
+https://uiic.in/,True,clean,4,0,0,1621,194,
+https://ocbnyutpfwjs.in/,False,,,,,2203,,The website answered with error 403.
+https://trackingo.in/,False,,,,,15328,,The website took too long to answer. Try again or check the address.
+https://nrega.nic.in/,True,clean,0,0,0,1388,1,
+https://lbscentre.in/,True,clean,1,0,0,1737,71,
+https://satyam.net.in/,False,,,,,15213,,The website took too long to answer. Try again or check the address.
+https://mppanchayatdarpan.gov.in/,False,,,,,2971,,"Could not connect to this website. Check the address, and that the site is running."
+https://freefireind.in/,False,,,,,217,,The host name 'freefireind.in' could not be found.
+https://roinet.in/,False,,,,,1466,,The website answered with error 404.
+https://bpc.co.in/,False,,,,,2567,,The host name 'bpc.co.in' could not be found.
+https://kredito24.in/,True,clean,13,0,0,3138,196,
+https://ori.nic.in/,False,,,,,534,,The host name 'ori.nic.in' could not be found.
+https://beyondappliances.in/,True,clean,70,0,0,2087,578,
+https://cyberpolice.nic.in/,False,,,,,1748,,"Could not connect to this website. Check the address, and that the site is running."
+https://dbcorp.in/,False,,,,,3384,,"Could not connect to this website. Check the address, and that the site is running."
+https://dearlottery.in/,True,clean,29,0,0,2193,282,
+https://hamraazmp8.gov.in/,True,clean,3,0,0,1713,29,
+https://invisalign.in/,True,clean,60,0,0,4800,406,
+https://ircep.gov.in/,True,clean,9,0,0,1582,197,
+https://moviesmod.ai.in/,True,clean,11,0,0,8713,212,
+https://niconline.co.in/,True,clean,0,0,0,1530,32,
+https://odishaminerals.gov.in/,True,clean,20,0,0,4629,368,
+https://pddrc.in/,True,clean,0,0,0,4271,10,
+https://saveetha.in/,True,clean,44,0,0,3955,561,
+https://freepressjournal.in/,True,clean,29,0,0,3640,398,
+https://iihas.org.in/,False,,,,,541,,The host name 'iihas.org.in' could not be found.
+https://lite-host.in/,True,clean,0,0,0,4565,61,
+https://laptopsbazar.in/,False,,,,,726,,The host name 'laptopsbazar.in' could not be found.
+https://inflibnet.ac.in/,True,clean,10,0,0,2872,134,
+https://entiredust.in/,True,clean,10,0,0,2555,472,
+https://sattamatkavip.in/,False,,,,,16154,,The website took too long to answer. Try again or check the address.
+https://sdpay.co.in/,False,,,,,598,,The host name 'sdpay.co.in' could not be found.
+https://shiprocket.in/,True,clean,23,0,0,2220,334,
+https://assam.gov.in/,True,clean,4,0,0,3783,156,
+https://iitb.ac.in/,True,clean,3,0,0,2539,278,
+https://du.ac.in/,True,clean,251,0,0,3284,1206,
+https://tataidc.co.in/,False,,,,,391,,The host name 'tataidc.co.in' could not be found.
+https://sony.co.in/,False,,,,,3127,,The website answered with error 403.
+https://bigrock.in/,True,clean,5,0,0,2523,384,
+https://intoday.in/,True,clean,1,0,0,2648,122,
+https://bankofbaroda.in/,True,clean,18,0,0,2572,684,
+https://airbnb.co.in/,True,clean,14,0,0,3187,523,
+https://unipune.ac.in/,True,clean,9,0,0,1013,219,
+https://gofizz.in/,False,,,,,348,,The host name 'gofizz.in' could not be found.
+https://jkapi.in/,False,,,,,637,,The host name 'jkapi.in' could not be found.
+https://reqres.in/,True,clean,8,0,0,1431,206,
+https://aptible.in/,False,,,,,347,,The host name 'aptible.in' could not be found.
+https://tnpsc.gov.in/,True,clean,6,0,0,1339,108,
+https://actcorp.in/,True,clean,23,0,0,2601,317,

@@ -1,0 +1,10 @@
+test,method,accuracy,precision,recall,f1,false_alarm_rate,missed,false_alarms
+Held-out test,Simple rule filter (no decoding),0.2305,0.1011,0.1369,0.1163,0.7145,1356,1912
+Held-out test,Rule filter + XSS Shield decoder,0.5423,0.4461,0.9828,0.6137,0.7164,27,1917
+Held-out test,XSS Shield (decoder + ML ensemble),0.9988,1.0,0.9968,0.9984,0.0,5,0
+Re-encoded test,Simple rule filter (no decoding),0.5738,0.1323,0.0274,0.0454,0.1054,1528,282
+Re-encoded test,Rule filter + XSS Shield decoder,0.5423,0.4461,0.9828,0.6137,0.7164,27,1917
+Re-encoded test,XSS Shield (decoder + ML ensemble),0.9981,0.9994,0.9955,0.9974,0.0004,7,1
+Real website code,Simple rule filter (no decoding),0.0,0.0,0.0,0.0,1.0,0,1852
+Real website code,Rule filter + XSS Shield decoder,0.0,0.0,0.0,0.0,1.0,0,1852
+Real website code,XSS Shield (decoder + ML ensemble),1.0,0.0,0.0,0.0,0.0,0,0

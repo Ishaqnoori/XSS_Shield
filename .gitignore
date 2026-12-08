@@ -1,0 +1,30 @@
+# ---- runtime data: created on each computer, private, never committed ----
+logs/*
+# keep the measured results on real websites (evidence for the report)
+!logs/real_site_eval.json
+!logs/real_site_eval.csv
+!logs/real_site_eval_set1.json
+!logs/real_site_eval_set1.csv
+
+# ---- large or third-party data that can be downloaded or regenerated ----
+# Tranco top-1M list: "Download the Tranco list" in the Passive monitor tab
+data/tranco_top1m.csv
+# written by models/train_behavior.py
+data/behavior_training.csv
+# backups made by self-learning
+models/*.backup.joblib
+# written by tests/benchmark.py
+models/benchmark_results.csv
+# written by samples/live_traffic.py during a demo
+samples/live_access.log
+
+# ---- Python / tools ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,5 @@
+test_set,samples,old_model,old_f1,old_recall,old_false_alarm_rate,new_model,new_f1,new_recall,new_false_alarm_rate
+held-out test (all sources),4737,Random Forest (page-level 67 features),0.5369,0.9952,0.7704,Stacking ensemble (segment-level 55 features),0.9973,0.9946,0.0000
+held-out test re-encoded,4737,Random Forest (page-level 67 features),0.5369,0.9952,0.7704,Stacking ensemble (segment-level 55 features),0.9966,0.9939,0.0003
+attacks with alert() swapped for other actions,1416,Random Forest (page-level 67 features),0.8581,0.7514,,Stacking ensemble (segment-level 55 features),1.0000,1.0000,
+real website code (safe),2523,Random Forest (page-level 67 features),,,0.9972,Stacking ensemble (segment-level 55 features),,,0.0000

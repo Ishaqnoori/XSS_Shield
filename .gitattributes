@@ -1,0 +1,10 @@
+# Text files are stored with LF line endings; Windows batch files must keep CRLF or cmd.exe misreads labels.
+* text=auto eol=lf
+*.bat text eol=crlf
+
+# Binary files: never changed or diffed as text
+*.joblib binary
+*.db     binary
+*.pdf    binary
+*.png    binary
+*.jpg    binary

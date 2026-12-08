@@ -1,0 +1,151 @@
+site,reached,verdict,segments,malicious,uncertain,fetch_ms,detect_ms,error
+https://amazon.in/,True,clean,2,0,0,2121,185,
+https://rajasthan.gov.in/,True,clean,5,0,0,1163,126,
+https://gst.gov.in/,True,clean,4,0,1,1711,112,
+https://bihar.gov.in/,False,,,,,351,,The host name 'bihar.gov.in' could not be found.
+https://uidai.gov.in/,True,clean,56,0,0,1787,153,
+https://wb.gov.in/,True,clean,12,0,0,970,90,
+https://mp.gov.in/,False,,,,,928,,"Could not connect to this website. Check the address, and that the site is running."
+https://epfindia.gov.in/,False,,,,,15040,,The website took too long to answer. Try again or check the address.
+https://goodreturns.in/,True,clean,24,0,0,1294,489,
+https://aajtak.in/,True,clean,103,0,0,1752,324,
+https://up.gov.in/,True,clean,0,0,0,853,1,
+https://parivahan.gov.in/,True,clean,2,0,0,2627,74,
+https://redbus.in/,False,,,,,16565,,The website took too long to answer. Try again or check the address.
+https://indianrail.gov.in/,False,,,,,731,,"Could not connect to this website. Check the address, and that the site is running."
+https://screener.in/,True,clean,7,0,0,1579,12,
+https://shopsy.in/,True,clean,2,0,0,2037,60,
+https://ewaybillgst.gov.in/,True,clean,9,0,0,1023,17,
+https://pmkisan.gov.in/,False,,,,,713,,"Could not connect to this website. Check the address, and that the site is running."
+https://dord.gov.in/,True,clean,2,0,0,1600,3,
+https://digitallocker.gov.in/,True,clean,1,0,0,1547,29,
+https://bpcl.in/,False,,,,,74,,The host name 'bpcl.in' could not be found.
+https://google.co.in/,True,clean,10,0,0,2226,91,
+https://lnkd.in/,True,clean,4,0,0,2292,273,
+https://groww.in/,True,clean,7,0,0,721,152,
+https://examinationservices.nic.in/,True,clean,1,0,0,762,105,
+https://karnataka.gov.in/,True,clean,15,0,0,2553,255,
+https://indiapost.gov.in/,True,clean,9,0,0,1410,166,
+https://digilocker.gov.in/,True,clean,1,0,0,1188,23,
+https://ibps.in/,True,clean,19,0,0,2725,41,
+https://linkmake.in/,True,clean,2,0,0,1085,3,
+https://egramswaraj.gov.in/,True,clean,21,0,0,1599,122,
+https://mybharat.gov.in/,True,clean,41,0,0,529,302,
+https://indiatoday.in/,True,clean,19,0,0,1275,408,
+https://kerala.gov.in/,True,clean,10,0,0,993,82,
+https://registry.in/,True,clean,2,0,0,638,70,
+https://maharashtra.gov.in/,True,clean,2,0,0,2138,158,
+https://airtel.in/,True,clean,2,0,0,1292,141,
+https://porter.in/,True,clean,3,0,0,571,157,
+https://zoho.in/,True,clean,2,0,0,1905,14,
+https://bajajfinserv.in/,True,clean,16,0,0,1405,120,
+https://zepto.co.in/,False,,,,,118,,The host name 'zepto.co.in' could not be found.
+https://incometax.gov.in/,False,,,,,47,,The host name 'incometax.gov.in' could not be found.
+https://olx.in/,False,,,,,16165,,The website took too long to answer. Try again or check the address.
+https://goindigo.in/,False,,,,,16238,,The website took too long to answer. Try again or check the address.
+https://mca.gov.in/,False,,,,,626,,"Could not connect to this website. Check the address, and that the site is running."
+https://tn.gov.in/,False,,,,,631,,"Could not connect to this website. Check the address, and that the site is running."
+https://nobroker.in/,True,clean,6,0,0,1399,1162,
+https://gujarat.gov.in/,False,,,,,30010,,The website took too long to answer. Try again or check the address.
+https://irctc.co.in/,False,,,,,16308,,The website took too long to answer. Try again or check the address.
+https://ap.gov.in/,True,clean,0,0,0,555,1,
+https://bank.in/,False,,,,,60,,The host name 'bank.in' could not be found.
+https://angelone.in/,True,clean,13,0,0,1056,156,
+https://mohfw.gov.in/,True,clean,4,0,0,1178,3,
+https://hpcl.co.in/,False,,,,,93,,The host name 'hpcl.co.in' could not be found.
+https://livescore.in/,True,clean,31,0,0,1794,183,
+https://education.gov.in/,True,clean,4,0,0,1188,4,
+https://eci.gov.in/,True,clean,1,0,0,1057,1,
+https://npci.org.in/,False,,,,,548,,The website answered with error 403.
+https://mahaonline.gov.in/,False,,,,,15054,,The website took too long to answer. Try again or check the address.
+https://district.in/,True,clean,7,0,0,1933,348,
+https://jharkhand.gov.in/,True,clean,77,0,0,1546,215,
+https://esic.gov.in/,True,clean,43,0,0,841,60,
+https://runnr.in/,True,clean,0,0,0,1008,0,
+https://cashify.in/,True,clean,237,0,0,1103,492,
+https://mxplayer.in/,True,clean,37,0,0,2943,743,
+https://hubble.in/,False,,,,,213,,The host name 'hubble.in' could not be found.
+https://skyscanner.co.in/,True,clean,5,0,0,1413,265,
+https://apollopharmacy.in/,True,clean,26,0,0,1084,310,
+https://ndtv.in/,False,,,,,374,,The website answered with error 403.
+https://mponline.gov.in/,True,clean,31,0,0,1580,79,
+https://gem.gov.in/,True,clean,24,0,0,489,147,
+https://scholarships.gov.in/,True,clean,21,0,0,934,120,
+https://indiatv.in/,True,clean,314,0,0,931,276,
+https://samarth.edu.in/,True,clean,2,0,0,757,51,
+https://railyatri.in/,True,clean,3,0,0,1425,88,
+https://tanishq.co.in/,False,,,,,638,,The website answered with error 403.
+https://ssc.gov.in/,True,clean,3,0,0,877,88,
+https://reliancedigital.in/,False,,,,,1185,,The website answered with error 403.
+https://decathlon.in/,True,clean,20,0,0,1044,540,
+https://proteantech.in/,True,clean,10,0,0,1513,50,
+https://udyamregistration.gov.in/,True,clean,5,0,0,699,25,
+https://nha.gov.in/,True,clean,1,0,0,449,2,
+https://upsdc.gov.in/,False,,,,,478,,"Could not connect to this website. Check the address, and that the site is running."
+https://titan.co.in/,False,,,,,423,,The website answered with error 403.
+https://lsgkerala.gov.in/,True,clean,3,0,0,12669,56,
+https://pgportal.gov.in/,True,clean,1,0,0,650,11,
+https://allahabadhighcourt.in/,True,clean,10,0,0,972,64,
+https://upsssc.gov.in/,False,,,,,2744,,"Could not connect to this website. Check the address, and that the site is running."
+https://wcd.gov.in/,False,,,,,475,,"Could not connect to this website. Check the address, and that the site is running."
+https://csc.gov.in/,True,clean,8,0,0,1194,16,
+https://learncbse.in/,True,clean,10,0,0,2278,261,
+https://epfo.gov.in/,True,clean,67,0,0,1579,119,
+https://indianoil.in/,False,,,,,60045,,The website took too long to answer. Try again or check the address.
+https://udiseplus.gov.in/,True,clean,0,0,0,826,1,
+https://cisf.gov.in/,False,,,,,1048,,"Could not connect to this website. Check the address, and that the site is running."
+https://meripehchaan.gov.in/,True,clean,4,0,0,630,70,
+https://tatasteel.co.in/,True,clean,3,0,0,827,2,
+https://kvs.gov.in/,True,clean,17,0,0,1699,136,
+https://ipowatch.in/,True,clean,19,0,0,546,50,
+https://upbhulekh.gov.in/,True,clean,1,0,0,674,1,
+https://tnpscexams.in/,True,clean,0,0,0,348,0,
+https://poshantracker.in/,True,clean,1,0,0,2088,8,
+https://manakonline.in/,False,,,,,4569,,"Could not connect to this website. Check the address, and that the site is running."
+https://up.nic.in/,True,clean,27,0,0,4651,101,
+https://faymas.in/,True,clean,11,0,0,1446,563,
+https://samagra.gov.in/,False,,,,,16342,,The website took too long to answer. Try again or check the address.
+https://ncert.nic.in/,False,,,,,538,,"Could not connect to this website. Check the address, and that the site is running."
+https://majhinaukri.in/,True,clean,36,0,0,866,396,
+https://callbomberz.in/,True,clean,3,0,0,1774,96,
+https://ireps.gov.in/,True,clean,87,0,0,918,51,
+https://sattakingy.in/,True,clean,10,0,0,1146,179,
+https://lotterysambadresult.in/,True,clean,7,0,0,829,16,
+https://storytv.co.in/,True,clean,1,0,0,489,1,
+https://storymax.in/,True,clean,0,0,0,507,1,
+https://bhavyabiharhealth.in/,False,,,,,15168,,The website took too long to answer. Try again or check the address.
+https://educationportal3.in/,True,clean,400,0,0,1694,769,
+https://kolkataff.in/,True,clean,12,0,0,764,64,
+https://nagalandstatelottery.in/,True,clean,14,0,0,1122,213,
+https://qbrik.in/,True,clean,3,0,0,531,14,
+https://shillongteergrounds.in/,True,clean,24,0,0,924,134,
+https://showpm.in/,True,clean,50,0,0,1923,86,
+https://ernet.in/,True,clean,14,0,0,3532,92,
+https://tripadvisor.in/,False,,,,,1815,,The website answered with error 403.
+https://ctrls.in/,True,clean,24,0,0,1672,265,
+https://pib.gov.in/,True,clean,71,0,0,1509,147,
+https://mtnl.net.in/,False,,,,,537,,"Could not connect to this website. Check the address, and that the site is running."
+https://valmo.in/,True,clean,0,0,0,1038,1,
+https://blogspot.in/,True,clean,10,0,0,1211,127,
+https://rrbapply.gov.in/,False,,,,,414,,The host name 'rrbapply.gov.in' could not be found.
+https://lpu.in/,True,clean,14,0,0,1100,70,
+https://allevents.in/,True,clean,36,0,0,1066,211,
+https://businesstoday.in/,True,clean,400,0,0,1177,456,
+https://adjust.net.in/,False,,,,,905,,The website answered with error 404.
+https://teletype.in/,True,clean,2,0,0,828,13,
+https://pmaymis.gov.in/,True,clean,13,0,0,8932,102,
+https://aninews.in/,True,clean,25,0,0,1054,190,
+https://levi.in/,True,clean,80,0,0,1252,1108,
+https://mahabhumi.gov.in/,True,clean,0,0,0,1807,0,
+https://mahaitgov.in/,True,clean,2,0,0,388,9,
+https://baji999.in/,True,clean,4,0,0,2079,60,
+https://telangana.gov.in/,True,clean,13,0,0,7057,123,
+https://unlimitededucation.in/,True,clean,3,0,0,987,102,
+https://dsssbonline.nic.in/,True,clean,11,0,0,887,15,
+https://matka420.in/,True,clean,6,0,0,994,53,
+https://imd.gov.in/,False,,,,,15031,,The website took too long to answer. Try again or check the address.
+https://india.gov.in/,True,clean,39,0,0,1107,112,
+https://theprint.in/,True,clean,54,0,0,568,530,
+https://upsc.gov.in/,True,clean,13,0,0,811,50,
+https://cybercrime.gov.in/,True,clean,0,0,0,430,1,
+https://starlink.in/,False,,,,,15107,,The website took too long to answer. Try again or check the address.

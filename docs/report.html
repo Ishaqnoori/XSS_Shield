@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>XSS Shield - Complete Project Summary and Workflow</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm;
+          @bottom-left { content: "XSS Shield · Complete project summary"; font: 8pt "DejaVu Sans", "Segoe UI", sans-serif; color: #6b7280; }
+          @bottom-right { content: "Page " counter(page); font: 8pt "DejaVu Sans", "Segoe UI", sans-serif; color: #6b7280; } }
+  @page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+  * { box-sizing: border-box; }
+  body { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; font-size: 9.6pt; line-height: 1.45; color: #1f2937; margin: 0; }
+  h1 { font-size: 19pt; color: #1e2a4a; margin: 0 0 8pt; padding-top: 4pt; }
+  h2 { font-size: 12.5pt; color: #1e2a4a; margin: 14pt 0 6pt; }
+  h3 { font-size: 10.5pt; color: #1e2a4a; margin: 10pt 0 4pt; }
+  p { margin: 0 0 6pt; }
+  .page { break-after: page; }
+  .flow { break-after: auto; }
+  h1, h2, h3 { break-after: avoid; }
+  table, .box, .keep { break-inside: avoid; }
+  .page:last-child { break-after: auto; }
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .cover .title { font-size: 40pt; font-weight: 700; color: #1e2a4a; margin: 0; }
+  .cover .sub { font-size: 16pt; color: #1e2a4a; margin: 2pt 0 18pt; }
+  .cover .tag { font-size: 11pt; color: #4b5563; margin-bottom: 80pt; }
+  .cover .names { font-size: 10.5pt; color: #111827; margin-bottom: 8pt; }
+  .cover .meta { font-size: 9pt; color: #4b5563; margin: 3pt 0; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9pt; break-inside: avoid; }
+  th, td { border: 1px solid #d9dee7; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #f3f5f9; color: #111827; font-weight: 700; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  tr.hl td { font-weight: 700; }
+  .box { background: #eef7ee; border: 1px solid #cfe3cf; padding: 8pt 10pt; margin: 0 0 10pt; }
+  .note { font-size: 8.6pt; color: #4b5563; }
+  .steps td:first-child { width: 22pt; font-weight: 700; background: #f3f5f9; }
+  .steps td:nth-child(2) { width: 120pt; font-weight: 700; }
+  ul { margin: 0 0 6pt 14pt; padding: 0; }
+  li { margin-bottom: 2pt; }
+  .diagram { width: 100%; border: 1px solid #e5e7eb; margin: 4pt 0 8pt; }
+  .new { display: inline-block; font-size: 7pt; font-weight: 700; color: #fff; background: #1e7a46; border-radius: 3pt; padding: 0 4pt; vertical-align: 1pt; margin-left: 4pt; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="page cover">
+  <p class="title">XSS Shield</p>
+  <p class="sub">Complete Project Summary and Workflow</p>
+  <p class="tag">Detection of Cross-Site Scripting with a decode-aware stacking ensemble,<br>tested on real websites, without ever sending an attack</p>
+  <p class="meta">Domain: Cybersecurity (SIH theme: Blockchain &amp; Cybersecurity)</p>
+  <p class="meta">Updated version · December 2026</p>
+</section>
+
+<!-- 1-3 -->
+<section class="page">
+  <h1>1. The project at a glance</h1>
+  <div class="box"><b>XSS Shield</b> finds Cross-Site Scripting (XSS) attacks in links and web pages. It <b>decodes</b> hidden scripts
+  first and checks <b>each piece of a page</b> with a machine-learning ensemble. It makes <b>one normal visit</b> to a website and
+  <b>never sends an attack</b>: code inside a link is judged from the address and left out of the visit. Two supporting modules help
+  prevent attacks: the <b>Security Posture Monitor</b> grades how well websites are protected, and <b>Attacker Watch</b> warns about
+  visitors who scout or test your site before they attack.</div>
+  <table>
+    <tr><th style="width:105pt">Item</th><th>Summary</th></tr>
+    <tr><td>Problem</td><td>Existing ML detectors check payload text only, do not decode hidden attacks, cannot scan a real page, and are not tested on real website code, so they miss attacks or raise false alarms.</td></tr>
+    <tr><td>Solution</td><td>Judge the link → one normal visit → split the page into segments → decode → 55 features → stacking ensemble → risk report. No attack or test input is ever sent.</td></tr>
+    <tr><td>Main result</td><td>99.88% accuracy, 100% precision, 99.68% recall, 0 false alarms on 4,247 test samples; 98.7% on an independent validation set.</td></tr>
+    <tr><td>Real websites</td><td>300 real websites visited normally: all 216 that could be opened judged clean (0 of 5,522 pieces of real code flagged); 99.6% of attack links detected without opening them.</td></tr>
+    <tr><td>Domain</td><td>Cybersecurity (web application security), using machine learning</td></tr>
+    <tr><td>Base papers</td><td>Hamzah et al. 2024 (RF, 99.93%) · Roy et al. 2022 (AdaBoost, 99.92%) · Goud et al. 2024 (SVM, 99.85%)</td></tr>
+  </table>
+
+  <h1>2. Problem and existing gap</h1>
+  <p>1. <b>No decoding.</b> Attackers hide scripts with encoding (URL, HTML entities, Base64...). One study found a 99.8% model dropping to 81.9% on hidden payloads.</p>
+  <p>2. <b>Weak testing.</b> One dataset with a random split, so near-copies appear in both training and testing. No test on normal website code or on real websites, where false alarms happen.</p>
+  <p>3. <b>Text only.</b> They cannot scan a live page, point to the attack, or detect DOM-based XSS.</p>
+  <p>4. <b>No learning</b> after training.</p>
+
+  <h1>3. Our solution: three modules</h1>
+  <table>
+    <tr><th style="width:105pt">Module</th><th style="width:120pt">What it does</th><th>How</th></tr>
+    <tr><td><b>XSS Scanner</b> (core)</td><td>Finds XSS in a link or a page</td><td>Decoder, 55 features, stacking ensemble on every piece of the link and the page; one normal visit; code in the link is never sent; DOM-based XSS from the page's own scripts</td></tr>
+    <tr><td><b>Security Posture Monitor</b></td><td>Grades website protection A–F</td><td>Normal visits only: HTTPS, HSTS, cookies, CSP, SRI, mixed content, security.txt; your websites + Tranco list; adaptive 24 h / 6 h / 1 h schedule; disclosure drafts</td></tr>
+    <tr><td><b>Attacker Watch</b></td><td>Warns before an attack</td><td>Reads your site's access log (followed live, or uploaded); rules + Isolation Forest; Normal → Scouting → Testing → Attacking</td></tr>
+  </table>
+</section>
+
+<!-- 4 ARCHITECTURE -->
+<section class="page">
+  <h1>4. System architecture</h1>
+  <svg class="diagram" viewBox="0 0 760 590" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
+    <defs>
+      <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#374151"/></marker>
+      <style>
+        .b{fill:#fff;stroke:#1f2937;stroke-width:1} .t{font-size:8.5px;font-weight:700;fill:#111827;text-anchor:middle}
+        .s{font-size:6.6px;fill:#4b5563;text-anchor:middle} .g{fill:#f7f8fa;stroke:#9ca3af;stroke-dasharray:4 3}
+        .gl{font-size:7.4px;font-weight:700;fill:#374151} .l{stroke:#374151;stroke-width:1;fill:none;marker-end:url(#a)}
+        .lt{font-size:6.6px;fill:#4b5563} .ext{fill:#fff;stroke:#1f2937;stroke-width:2.2}
+      </style>
+    </defs>
+    <!-- top: user, dashboard, API -->
+    <circle cx="30" cy="22" r="7" fill="none" stroke="#1f2937"/><path d="M30,29 v16 M18,35 h24 M30,45 l-9,12 M30,45 l9,12" stroke="#1f2937" fill="none"/>
+    <text x="30" y="68" class="t">User</text>
+    <rect x="100" y="18" width="150" height="38" class="b"/><text x="175" y="34" class="t">Web Dashboard</text><text x="175" y="46" class="s">served by Flask (same origin)</text>
+    <rect x="320" y="18" width="250" height="38" class="b"/><text x="445" y="34" class="t">Flask REST API</text><text x="445" y="46" class="s">127.0.0.1 only · input validation · SSRF guard</text>
+    <path d="M45,37 H98" class="l"/><path d="M252,32 H318" class="l"/><path d="M318,44 H252" class="l"/>
+
+    <!-- Engine A -->
+    <rect x="90" y="78" width="580" height="148" class="g"/><text x="98" y="90" class="gl">A · XSS SCANNER (any link or page — one normal visit, no attack sent)</text>
+    <rect x="8" y="104" width="74" height="40" class="ext"/><text x="45" y="121" class="t">Any website</text><text x="45" y="133" class="s">link or page</text>
+    <rect x="100" y="104" width="84" height="40" class="b"/><text x="142" y="120" class="t">Link check</text><text x="142" y="131" class="s">code in a parameter</text><text x="142" y="139" class="s">is never sent</text>
+    <rect x="194" y="104" width="84" height="40" class="b"/><text x="236" y="120" class="t">Page fetcher</text><text x="236" y="131" class="s">one normal visit</text><text x="236" y="139" class="s">redirects checked · www.</text>
+    <rect x="288" y="104" width="84" height="40" class="b"/><text x="330" y="120" class="t">Segment extractor</text><text x="330" y="131" class="s">HTML parsed once</text><text x="330" y="139" class="s">URL · scripts · handlers</text>
+    <rect x="382" y="104" width="84" height="40" class="b"/><text x="424" y="120" class="t">Multi-layer decoder</text><text x="424" y="131" class="s">8 encodings</text><text x="424" y="139" class="s">up to 5 rounds</text>
+    <rect x="476" y="104" width="84" height="40" class="b"/><text x="518" y="120" class="t">Feature extraction</text><text x="518" y="131" class="s">55 features</text><text x="518" y="139" class="s">per piece</text>
+    <rect x="570" y="104" width="90" height="40" class="b"/><text x="615" y="120" class="t">Classifier</text><text x="615" y="131" class="s">stacking ensemble</text><text x="615" y="139" class="s">RF · ET · XGB · SGD</text>
+    <path d="M82,124 H98" class="l"/><path d="M184,124 H192" class="l"/><path d="M278,124 H286" class="l"/><path d="M372,124 H380" class="l"/><path d="M466,124 H474" class="l"/><path d="M560,124 H568" class="l"/>
+    <rect x="194" y="172" width="120" height="40" class="b"/><text x="254" y="188" class="t">Protection grade</text><text x="254" y="199" class="s">same response ·</text><text x="254" y="207" class="s">security.txt in parallel</text>
+    <rect x="382" y="172" width="120" height="40" class="b"/><text x="442" y="188" class="t">Attack-behaviour rule</text><text x="442" y="199" class="s">site's own code counts only</text><text x="442" y="207" class="s">if it acts like an attack</text>
+    <rect x="540" y="172" width="120" height="40" class="b"/><text x="600" y="188" class="t">Risk engine</text><text x="600" y="199" class="s">score · XSS type ·</text><text x="600" y="207" class="s">where · why · fix</text>
+    <path d="M236,144 V170" class="l"/><path d="M330,144 V158 H442 V170" class="l"/><path d="M615,144 V170" class="l"/><path d="M502,192 H538" class="l"/><path d="M314,192 H380" class="l"/>
+    <path d="M660,192 H690 V40 H572" class="l"/><text x="694" y="120" class="lt" transform="rotate(90 694 120)">scan report</text>
+
+    <!-- stores -->
+    <path d="M686,250 a34,7 0 0 1 68,0 v46 a34,7 0 0 1 -68,0 z" class="b"/><path d="M686,250 a34,7 0 0 0 68,0" class="b"/>
+    <text x="720" y="275" class="t">Model</text><text x="720" y="285" class="t">store</text>
+    <path d="M686,340 a34,7 0 0 1 68,0 v140 a34,7 0 0 1 -68,0 z" class="b"/><path d="M686,340 a34,7 0 0 0 68,0" class="b"/>
+    <text x="720" y="368" class="t">SQLite</text><text x="720" y="378" class="t">database</text>
+    <text x="720" y="394" class="s">sites, runs</text><text x="720" y="403" class="s">results, findings</text><text x="720" y="412" class="s">disclosures</text>
+    <text x="720" y="421" class="s">sessions, incidents</text><text x="720" y="430" class="s">log sources</text><text x="720" y="439" class="s">samples, audit</text>
+    <path d="M686,268 H676 V126 H662" class="l"/><text x="642" y="240" class="lt">loads</text>
+
+    <!-- Engine B -->
+    <rect x="90" y="242" width="580" height="72" class="g"/><text x="98" y="254" class="gl">B · SECURITY POSTURE MONITOR (normal visits only)</text>
+    <rect x="8" y="264" width="74" height="40" class="ext"/><text x="45" y="281" class="t">Tranco list</text><text x="45" y="293" class="s">+ your websites</text>
+    <rect x="100" y="264" width="100" height="40" class="b"/><text x="150" y="281" class="t">Site registry</text><text x="150" y="293" class="s">IN · GLOBAL · MANUAL</text>
+    <rect x="215" y="264" width="100" height="40" class="b"/><text x="265" y="281" class="t">Adaptive scheduler</text><text x="265" y="293" class="s">24 h · 6 h · 1 h</text>
+    <rect x="330" y="264" width="100" height="40" class="b"/><text x="380" y="281" class="t">Passive check</text><text x="380" y="293" class="s">PASS / FAIL / N/A</text>
+    <rect x="445" y="264" width="100" height="40" class="b"/><text x="495" y="281" class="t">Change tracker</text><text x="495" y="293" class="s">vs last success</text>
+    <rect x="560" y="264" width="100" height="40" class="b"/><text x="610" y="281" class="t">Disclosure drafts</text><text x="610" y="293" class="s">sent only after approval</text>
+    <path d="M82,284 H98" class="l"/><path d="M200,284 H213" class="l"/><path d="M315,284 H328" class="l"/><path d="M430,284 H443" class="l"/><path d="M545,284 H558" class="l"/>
+    <path d="M610,304 V320 H720 V338" class="l"/>
+
+    <!-- Engine C -->
+    <rect x="90" y="330" width="580" height="104" class="g"/><text x="98" y="342" class="gl">C · ATTACKER WATCH (your own sites' access logs)</text>
+    <rect x="8" y="360" width="74" height="40" class="ext"/><text x="45" y="377" class="t">Your access</text><text x="45" y="389" class="t">logs</text>
+    <rect x="100" y="360" width="110" height="40" class="b"/><text x="155" y="374" class="t">Log parser</text><text x="155" y="385" class="s">followed live or uploaded</text><text x="155" y="393" class="s">hashed visitor IDs</text>
+    <rect x="245" y="350" width="110" height="30" class="b"/><text x="300" y="363" class="t">Rule engine</text><text x="300" y="374" class="s">scout · test · attack</text>
+    <rect x="245" y="390" width="110" height="34" class="b"/><text x="300" y="404" class="t">Behaviour model</text><text x="300" y="416" class="s">Isolation Forest</text>
+    <rect x="400" y="368" width="120" height="40" class="b"/><text x="460" y="385" class="t">Incident manager</text><text x="460" y="397" class="s">evidence score · status</text>
+    <path d="M82,380 H98" class="l"/><path d="M210,372 H243" class="l"/><path d="M210,392 H228 V407 H243" class="l"/>
+    <path d="M355,365 H378 V380 H398" class="l"/><path d="M355,407 H378 V396 H398" class="l"/><path d="M520,388 H684" class="l"/>
+    <text x="560" y="383" class="lt">sessions · events · incidents</text>
+
+    <!-- Offline -->
+    <rect x="90" y="452" width="580" height="122" class="g"/><text x="98" y="464" class="gl">OFFLINE: TRAINING AND EVALUATION</text>
+    <path d="M100,480 a30,6 0 0 1 60,0 v28 a30,6 0 0 1 -60,0 z" class="b"/><path d="M100,480 a30,6 0 0 0 60,0" class="b"/>
+    <text x="130" y="498" class="t">XSS dataset</text><text x="130" y="508" class="s">21,814 samples</text>
+    <rect x="180" y="476" width="110" height="40" class="b"/><text x="235" y="492" class="t">Training &amp; evaluation</text><text x="235" y="504" class="s">7 models · grouped CV</text>
+    <rect x="305" y="476" width="110" height="40" class="b"/><text x="360" y="492" class="t">Real-site evaluation</text><text x="360" y="504" class="s">normal visits · links unopened</text>
+    <rect x="430" y="476" width="110" height="40" class="b"/><text x="485" y="492" class="t">Behaviour training</text><text x="485" y="504" class="s">Isolation Forest · threshold</text>
+    <rect x="555" y="476" width="105" height="40" class="b"/><text x="607" y="492" class="t">Manual teaching</text><text x="607" y="504" class="s">validated · rollback</text>
+    <path d="M160,496 H178" class="l"/>
+    <path d="M235,516 V556 H757 V273 H756" class="l"/><path d="M485,516 V556" fill="none" stroke="#374151"/><path d="M607,516 V556" fill="none" stroke="#374151"/>
+    <text x="430" y="568" class="lt">saves / updates the models</text>
+  </svg>
+  <p>The dashboard talks to a <b>Flask REST API</b> that listens on this computer only, validates every input and blocks internal
+  addresses (SSRF guard). Behind it are the three engines (A, B, C). They share one <b>SQLite database</b> and a <b>model store</b>.
+  Models are trained and evaluated offline; the real-site evaluation runs the <b>same detection code</b> as the scanner
+  (backend/detector.py), so its results describe exactly what the scanner does.</p>
+  <p><b>What changed from the earlier version:</b> the reflection probe and the headless-browser check (which sent test inputs to
+  websites) were removed. The scanner now only detects: it makes one normal visit, and code inside a link is judged from the address
+  and never sent. DOM-based XSS is found from the page's own scripts instead of a browser.</p>
+</section>
+
+<!-- 5 WORKFLOWS -->
+<section class="page">
+  <h1>5. Total workflow</h1>
+  <p>Each part of XSS Shield follows its own workflow. Together they form the complete system.</p>
+  <h2>5.1 Offline training workflow</h2>
+  <table class="steps">
+    <tr><td>1</td><td>Collect data</td><td>21,814 samples from 3 sources: the Kaggle XSS dataset (10,838), curated payloads and code families (1,485), and real website code (9,491)</td></tr>
+    <tr><td>2</td><td>Decode and clean</td><td>Every sample is decoded; exact duplicates are removed</td></tr>
+    <tr><td>3</td><td>Group near-copies</td><td>Near-identical samples are grouped; real website code is grouped by project</td></tr>
+    <tr><td>4</td><td>Split 80/20 by group</td><td>A whole group goes to training or testing, never both (no leakage): 17,567 train / 4,247 test</td></tr>
+    <tr><td>5</td><td>Augment</td><td>Extra re-encoded attacks, other attack actions (cookie and storage theft) and safe samples are added to training only</td></tr>
+    <tr><td>6</td><td>Extract features</td><td>55 features per segment: tags, attributes, JavaScript behaviour, encoding depth</td></tr>
+    <tr><td>7</td><td>Train and compare</td><td>7 models with grouped 5-fold cross-validation</td></tr>
+    <tr><td>8</td><td>Stack</td><td>Random Forest + Extra Trees + XGBoost + SGD, combined by Logistic Regression</td></tr>
+    <tr><td>9</td><td>Robustness and real sites</td><td>Re-encoded attacks, alert() replaced, real website code, unseen event handlers, independent validation set, real websites</td></tr>
+    <tr><td>10</td><td>Save</td><td>Models saved to the model store; the behaviour model is trained separately</td></tr>
+  </table>
+  <h2>5.2 Scan workflow (Engine A) <span class="new">UPDATED</span></h2>
+  <table class="steps">
+    <tr><td>1</td><td>Enter address</td><td>A link or a page address, in the Scanner tab of the dashboard</td></tr>
+    <tr><td>2</td><td>Validate</td><td>Invalid or internal addresses are refused (SSRF guard)</td></tr>
+    <tr><td>3</td><td>Judge the link</td><td>A parameter whose decoded value contains HTML/JavaScript code is possible attack input: it is judged from the address and <b>left out of the visit</b>, so no attack ever reaches the website</td></tr>
+    <tr><td>4</td><td>One normal visit</td><td>The page is downloaded once; every redirect hop is checked; a bare domain nobody answers on is tried once on www.; security.txt is fetched in parallel</td></tr>
+    <tr><td>5</td><td>Segment</td><td>HTML parsed once: URL parameters, the # part, inline scripts, event handlers, javascript: links, srcdoc</td></tr>
+    <tr><td>6</td><td>Decode</td><td>Up to 8 encoding types, up to 5 rounds</td></tr>
+    <tr><td>7</td><td>Classify</td><td>55 features → stacking ensemble → attack probability (≥ 0.5 = XSS). The site's own code only counts if it also does something attacks do</td></tr>
+    <tr><td>8</td><td>Does it run?</td><td>Reflected: shown unescaped in the page. DOM-based: the page's own script reads the address into a sink. A withheld parameter was not sent, so the link is treated as dangerous</td></tr>
+    <tr><td>9</td><td>Report</td><td>XSS or not, risk score, XSS type, where, decoded code, why and what to do, protection grade A–F; saved to history</td></tr>
+  </table>
+</section>
+
+<section class="flow">
+  <h2>5.3 Security Posture Monitor workflow (Engine B)</h2>
+  <table class="steps">
+    <tr><td>1</td><td>Build site list</td><td>Your websites (added in the dashboard) + Tranco top sites (Indian by default) + data/sites.txt</td></tr>
+    <tr><td>2</td><td>Schedule</td><td>24 h normally, 6 h for weak sites, hourly for 6 h after a change; failed checks retried after 1 h</td></tr>
+    <tr><td>3</td><td>Normal visit</td><td>Download the page like any visitor; no test input is sent</td></tr>
+    <tr><td>4</td><td>Check protections</td><td>HTTPS, HSTS, cookies, CSP, SRI, mixed content, risky scripts, security.txt (Pass / Fail / Not applicable)</td></tr>
+    <tr><td>5</td><td>Grade</td><td>Score and grade A–F</td></tr>
+    <tr><td>6</td><td>Track changes</td><td>Compare with the previous result; weakening changes are recorded</td></tr>
+    <tr><td>7</td><td>Disclose</td><td>Draft report to the site owner (security.txt) or CERT-In, written to the outbox only after approval</td></tr>
+  </table>
+  <h2>5.4 Attacker Watch workflow (Engine C) <span class="new">UPDATED</span></h2>
+  <table class="steps">
+    <tr><td>1</td><td>Read access log</td><td>Register your site's Nginx/Apache log file ("combined" or "common" format; followed live, position kept across restarts), or upload a log file</td></tr>
+    <tr><td>2</td><td>Parse and fingerprint</td><td>Each line parsed; duplicates rejected; visitors stored as salted hashes, never IP addresses</td></tr>
+    <tr><td>3</td><td>Ignore own traffic</td><td>XSS Shield's own requests from this computer are skipped</td></tr>
+    <tr><td>4</td><td>Rules</td><td>Scanner tools, many 404s, test inputs, real XSS payloads</td></tr>
+    <tr><td>5</td><td>Behaviour model</td><td>Isolation Forest flags unusual sessions (alarm threshold chosen on separate validation traffic)</td></tr>
+    <tr><td>6</td><td>Stage</td><td>Normal → Scouting → Testing → Attacking (Attacking only with a real XSS payload)</td></tr>
+    <tr><td>7</td><td>Incident</td><td>Stored with evidence and a score; status Open → Investigating → Closed in the dashboard</td></tr>
+  </table>
+  <h2>5.5 Controlled self-learning workflow <span class="new">UPDATED</span></h2>
+  <table class="steps">
+    <tr><td>1</td><td>Teach an example</td><td>On the Models tab, a person gives an example the model got wrong (or adds it to the validation set)</td></tr>
+    <tr><td>2</td><td>Check samples</td><td>No duplicates, no contradictory labels, not in the dataset or the validation set</td></tr>
+    <tr><td>3</td><td>Train candidate model</td><td>Update with the new samples, replaying old data so nothing is forgotten</td></tr>
+    <tr><td>4</td><td>Validate</td><td>At least 90% for attacks AND normal code on the independent set; no drop of more than 0.5 points on past data</td></tr>
+    <tr><td>5</td><td>Decide</td><td>Promote the new model, or keep the old one (backup kept either way)</td></tr>
+  </table>
+  <h2>5.6 Startup workflow (menu option 1) <span class="new">UPDATED</span></h2>
+  <table class="steps">
+    <tr><td>1</td><td>Check</td><td>Python packages and model files present (trains the models first if missing)</td></tr>
+    <tr><td>2</td><td>Start the API</td><td>On http://127.0.0.1:5000 (this computer only); waits until it is ready</td></tr>
+    <tr><td>3</td><td>Background work</td><td>Follows every registered access log; the monitoring scheduler starts; the Models tab numbers are prepared</td></tr>
+    <tr><td>4</td><td>Open the dashboard</td><td>Scanner, Overview, Passive monitor, Attacker watch, Models, XSS attacks</td></tr>
+  </table>
+
+  <h1>6. Results</h1>
+  <p>Held-out test set: 4,247 samples (2,676 safe, 1,571 attacks), split by group so no near-copy of a test sample is trained on.</p>
+  <table>
+    <tr><th>Algorithm</th><th class="n">Accuracy</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1-score</th><th class="n">False alarms</th><th class="n">Missed</th></tr>
+    <tr class="hl"><td>Stacking ensemble (deployed)</td><td class="n">99.88%</td><td class="n">100.00%</td><td class="n">99.68%</td><td class="n">99.84%</td><td class="n">0.00%</td><td class="n">5</td></tr>
+    <tr><td>Extra Trees</td><td class="n">99.88%</td><td class="n">100.00%</td><td class="n">99.68%</td><td class="n">99.84%</td><td class="n">0.00%</td><td class="n">5</td></tr>
+    <tr><td>Random Forest</td><td class="n">99.84%</td><td class="n">100.00%</td><td class="n">99.55%</td><td class="n">99.78%</td><td class="n">0.00%</td><td class="n">7</td></tr>
+    <tr><td>XGBoost</td><td class="n">99.79%</td><td class="n">99.94%</td><td class="n">99.49%</td><td class="n">99.71%</td><td class="n">0.04%</td><td class="n">8</td></tr>
+    <tr><td>Logistic Regression</td><td class="n">99.67%</td><td class="n">99.81%</td><td class="n">99.30%</td><td class="n">99.55%</td><td class="n">0.11%</td><td class="n">11</td></tr>
+    <tr><td>SGD</td><td class="n">99.46%</td><td class="n">99.24%</td><td class="n">99.30%</td><td class="n">99.27%</td><td class="n">0.45%</td><td class="n">11</td></tr>
+    <tr><td>Naive Bayes</td><td class="n">96.52%</td><td class="n">94.50%</td><td class="n">96.18%</td><td class="n">95.33%</td><td class="n">3.29%</td><td class="n">60</td></tr>
+  </table>
+  <table>
+    <tr><th>Robustness test (stacking)</th><th>Result</th></tr>
+    <tr><td>Attacks re-encoded in new ways (4,247 samples)</td><td>99.74% accuracy</td></tr>
+    <tr><td>alert() replaced with real attack actions</td><td>1,410 of 1,410 caught</td></tr>
+    <tr><td>Real website code in the test set (1,852 segments)</td><td>No false positives</td></tr>
+    <tr><td>Event-handler families never seen in training</td><td>16 of 17 at 100% (onerror 98.5%)</td></tr>
+    <tr><td>Independent validation set (76 hand-written samples, never trained on)</td><td>98.7%: attacks caught 100%, normal passed 97.5%</td></tr>
+    <tr><td>Base papers' own protocol (Kaggle only, random 70/30)</td><td>99.66% (their method on the same split: 98.22%)</td></tr>
+    <tr><td>Missed attacks on the test set</td><td>5 of 1,571</td></tr>
+  </table>
+  <p class="note">Model optimization in this version: curated samples were added for families the collected data covered poorly
+  (outside-script and &lt;base&gt; injection, storage-stealing actions, code run from the URL, ordinary inline handlers and
+  third-party embeds). Validation accuracy rose from 93.4% to 98.7% (attacks caught 91.7% → 100%), and test accuracy from 99.80% to 99.88%.</p>
+
+  <div class="keep">
+  <h1>7. Results on real websites <span class="new">NEW</span></h1>
+  <p>Instead of only test cases, the deployed model was run on <b>real websites</b> from the Tranco list of top Indian sites. Each
+  site got <b>one normal visit</b>; nothing else was sent. Attack links (held-out attack samples placed in a real search address)
+  and ordinary search links were judged from the address alone and <b>never opened</b>.</p>
+  <table>
+    <tr><th>Measure</th><th class="n">Set 1 (sites 1–150)</th><th class="n">Set 2 (sites 151–300, fresh)</th><th class="n">Total</th></tr>
+    <tr><td>Websites visited</td><td class="n">150</td><td class="n">150</td><td class="n">300</td></tr>
+    <tr><td>Websites that could be opened</td><td class="n">111</td><td class="n">105</td><td class="n">216</td></tr>
+    <tr class="hl"><td>Judged clean</td><td class="n">111 (100%)</td><td class="n">105 (100%)</td><td class="n">216 (100%)</td></tr>
+    <tr><td>Pieces of real website code checked</td><td class="n">3,003</td><td class="n">2,519</td><td class="n">5,522</td></tr>
+    <tr><td>Wrongly flagged</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+    <tr><td>Attack links detected (never opened)</td><td class="n" colspan="3" style="text-align:center">498 of 500 (99.6%)</td></tr>
+    <tr><td>Ordinary search links wrongly flagged</td><td class="n" colspan="3" style="text-align:center">0 of 500 (0.0%)</td></tr>
+  </table>
+  </div>
+  <p>The first run found 14 false alarms on 5 sites, all on the sites' own code: javascript: links calling the site's own functions,
+  a pop-up showing a sentence ("URL copied!"), and commented-out code. The attack-behaviour rule was corrected for these, and the
+  result was then confirmed on <b>Set 2, a fresh set of 150 websites never used to tune anything</b>. Sites that could not be
+  opened refused the connection, timed out, blocked automated visits (403/401), or no longer exist.</p>
+
+  <h1>8. Attacker Watch behaviour model</h1>
+  <p>Isolation Forest trained on normal visitors only; the alarm threshold is chosen on separate validation traffic (at most 2% of
+  normal visitors flagged), and the results below are on test traffic never used for any choice (simulated traffic).</p>
+  <table>
+    <tr><th>Traffic (test)</th><th class="n">Flagged</th><th class="n">Earlier version</th><th class="n">Median requests until flagged</th></tr>
+    <tr><td>Normal visitors (should not be flagged)</td><td class="n">2.2%</td><td class="n">1.6%</td><td class="n">–</td></tr>
+    <tr><td>Attacker: scanner</td><td class="n">100%</td><td class="n">100%</td><td class="n">9</td></tr>
+    <tr><td>Attacker: stealth scout</td><td class="n">100%</td><td class="n">100%</td><td class="n">9</td></tr>
+    <tr class="hl"><td>Attacker: slow tester</td><td class="n">100%</td><td class="n">88.7%</td><td class="n">4</td></tr>
+    <tr class="hl"><td>Attacker: browse then probe</td><td class="n">98.0%</td><td class="n">57.3%</td><td class="n">11</td></tr>
+  </table>
+  <p class="note">Improvement: normal visitors now sometimes type special characters (men's shoes), and three share-based features
+  were added (share of special-character inputs, most test inputs on one parameter, share of sensitive paths). The rule engine still
+  catches scanners on their first request.</p>
+
+  <div class="keep">
+  <h1>9. Performance <span class="new">NEW</span></h1>
+  <table>
+    <tr><th>Measure</th><th class="n">Earlier version</th><th class="n">This version</th></tr>
+    <tr><td>Time XSS Shield adds beyond downloading the page (real websites, mean)</td><td class="n">1,868 ms</td><td class="n">106 ms</td></tr>
+    <tr><td>Whole scan of a real website, download included (mean)</td><td class="n">about 2.8 s</td><td class="n">about 0.6 s</td></tr>
+    <tr><td>Scan of a page on this computer (no network delay)</td><td class="n">243 ms</td><td class="n">43 ms</td></tr>
+    <tr><td>Scan that used the browser check</td><td class="n">4,156 ms</td><td class="n">not needed</td></tr>
+    <tr><td>Requests sent to the website per scan</td><td class="n">page + security.txt + test inputs</td><td class="n">page + security.txt</td></tr>
+  </table>
+  <p class="note">How: security.txt fetched at the same time as the page; HTML parsed once; models score in one thread; website code
+  with no attack behaviour is not sent to the model (same verdicts, checked page by page); per-character loops replaced by
+  regular expressions giving identical features (checked on all 21,824 dataset texts). Download time depends on the network.</p>
+  </div>
+
+  <h1>10. Technology stack</h1>
+  <table>
+    <tr><th style="width:140pt">Library / tool</th><th>Purpose</th></tr>
+    <tr><td>Python 3.12</td><td>Main language</td></tr>
+    <tr><td>Flask</td><td>REST API and dashboard server</td></tr>
+    <tr><td>Requests, BeautifulSoup4</td><td>Downloading pages safely and splitting HTML into segments</td></tr>
+    <tr><td>scikit-learn, XGBoost</td><td>Machine learning: RF, Extra Trees, SGD, Logistic Regression, stacking, Isolation Forest</td></tr>
+    <tr><td>pandas, NumPy, joblib</td><td>Data handling and saving models</td></tr>
+    <tr><td>SQLite</td><td>Database for sites, results, incidents, log sources, learning samples and audit</td></tr>
+    <tr><td>HTML, CSS, JavaScript</td><td>Dashboard (Scanner, Overview, Passive monitor, Attacker watch, Models, XSS attacks), light and dark mode</td></tr>
+  </table>
+  <p class="note">Playwright (headless browser) is no longer needed: the scanner sends no test input, so no browser verification is used.</p>
+
+  <h1>11. Project structure</h1>
+  <table>
+    <tr><th style="width:75pt">Folder</th><th>Contents</th></tr>
+    <tr><td>backend/</td><td>API (app.py); scanner: fetcher, url_guard, segments, decoder, features, model, detector, risk; monitoring: passive_check, monitor, disclosure; Attacker Watch: attacker_watch, behavior_features, anomaly_detector, incident_manager; shared: database, validation, config, scan_log, threat_feed, learner</td></tr>
+    <tr><td>models/</td><td>Trained models and scripts: train.py, train_behavior.py, real_site_eval.py, evaluation_report.py, eval_base_protocol.py, rule_baseline.py, incremental_update.py</td></tr>
+    <tr><td>data/</td><td>Dataset (21,814 samples), validation set (76 samples), site list, add_data.py</td></tr>
+    <tr><td>frontend/</td><td>Dashboard</td></tr>
+    <tr><td>logs/</td><td>Database, scan history, real-site evaluation results, disclosure outbox</td></tr>
+    <tr><td>tests/</td><td>8 automated test suites and a stub website used only by the tests</td></tr>
+    <tr><td>XSS_SHIELD.bat</td><td>Menu: 1 start · 2 open dashboard · 3 stop · 4 run tests · 5 retrain · 6 evaluations · 7 check setup · 8 logs folder · 9 exit</td></tr>
+  </table>
+  <p class="note">The demo shop, fake attacker and sample website of the earlier version were removed: XSS Shield now works on real websites and real access logs.</p>
+
+  <h1>12. Testing and verification</h1>
+  <table>
+    <tr><th style="width:85pt">Test suite</th><th class="n" style="width:45pt">Checks</th><th>What it covers</th></tr>
+    <tr><td>Decoder</td><td class="n">34</td><td>All 8 encodings, normal text not decoded, Unicode safety</td></tr>
+    <tr><td>Security</td><td class="n">24</td><td>SSRF blocking, redirects, www. retry, and proof that no attack is ever sent to a website</td></tr>
+    <tr><td>Passive</td><td class="n">30</td><td>Protection checks, grades, disclosures, Attacker Watch stages, log formats</td></tr>
+    <tr><td>Architecture</td><td class="n">106</td><td>API, database, monitoring, incidents, learning rules, duplicates, upgrades</td></tr>
+    <tr><td>End-to-end</td><td class="n">9</td><td>Full scans of reflected, encoded, stored, DOM-based and normal pages over real HTTP</td></tr>
+    <tr><td>Learning</td><td class="n">13</td><td>Self-learning safeguards and rollback</td></tr>
+    <tr><td>Prototype</td><td class="n">31</td><td>Your websites, access logs, uploads, restarts, dashboard data, Tranco</td></tr>
+    <tr><td>Duplicates</td><td class="n">6</td><td>Learning-sample duplicates and fingerprints</td></tr>
+    <tr class="hl"><td>Total</td><td class="n">253</td><td>All pass</td></tr>
+  </table>
+  <p>Tests that need a website start a small stub website on this computer. It records every request it receives, so the tests prove
+  that scanning an attack link sends one normal visit and no attack. The model was also evaluated on 300 real websites (section 7).</p>
+
+  <h1>13. Work completed</h1>
+  <table>
+    <tr><th style="width:105pt">Area</th><th>What was done</th></tr>
+    <tr><td>Dataset and model</td><td>Leakage-free segment-level dataset with real website code and curated code families; 7 models compared; stacking ensemble selected; 99.88% test, 98.7% independent validation</td></tr>
+    <tr><td>Real websites</td><td>Evaluation on 300 real websites (normal visits only) and 1,000 links (never opened); false alarms found and fixed; confirmed on a fresh set</td></tr>
+    <tr><td>Decoder</td><td>Multi-layer decoder for 8 encoding types, up to 5 rounds, with safe Unicode handling</td></tr>
+    <tr><td>Safe scanning</td><td>One normal visit; code in a link never sent; SSRF guard and per-redirect checks; www. retry for bare domains</td></tr>
+    <tr><td>Performance</td><td>Time beyond the download cut from 1,868 ms to 106 ms per real website</td></tr>
+    <tr><td>Posture Monitor</td><td>Pass / Fail / Not-applicable checks, your websites list, adaptive schedule, change tracking, disclosure drafts, Tranco download</td></tr>
+    <tr><td>Attacker Watch</td><td>Real access logs (followed live or uploaded), rules + Isolation Forest (98–100% of every attacker type), incidents with status, history kept across restarts</td></tr>
+    <tr><td>Self-learning</td><td>Manual teaching with an independent validation set, per-class 90% rule, duplicate and conflict handling, rollback</td></tr>
+    <tr><td>Dashboard</td><td>Six tabs, live model results, overview cards, threat feed, light and dark mode, works on phones</td></tr>
+  </table>
+
+  <h1>14. Extras</h1>
+  <h3>Live demo plan (5 minutes, needs internet)</h3>
+  <p>1. Start with menu option 1; the dashboard opens and shows "Model ready".</p>
+  <p>2. Scanner: press "Reflected" (attack found; the code parameter was not sent), then "Normal page" (clean).</p>
+  <p>3. Models tab: test results, independent validation and the real-website results (216 of 216 clean).</p>
+  <p>4. Passive monitor: add a website and show its grade A–F.</p>
+  <p>5. Attacker watch: upload an access log of your website and show the visitors' stages and incidents.</p>
+  <h3>Numbers to remember</h3>
+  <p><b>21,814</b> samples · <b>4,247</b> test samples · <b>99.88%</b> accuracy · <b>0</b> false alarms · <b>98.7%</b> independent validation ·
+  <b>216 of 216</b> real websites clean · <b>99.6%</b> attack links detected · <b>55</b> features · <b>8</b> encodings · <b>0</b> attacks sent</p>
+  <h3>Limitations</h3>
+  <ul>
+    <li>Only code in the page itself is checked: separate .js files and content built by JavaScript after the page loads are not.</li>
+    <li>Code in a link is not sent, so whether the page would really run it is not tested; such links are treated as dangerous.</li>
+    <li>"Clean" on real websites means no false alarms on their normal code; it cannot prove a site has no XSS. 84 of 300 sites could not be opened.</li>
+    <li>Attacker Watch is tested on simulated traffic and reads Apache/Nginx log formats only.</li>
+    <li>The validation set has 76 hand-written samples; one borderline false alarm remains (a print button using print()).</li>
+  </ul>
+  <h3>Future work</h3>
+  <ul>
+    <li>Check the site's own .js files in the same normal visit.</li>
+    <li>Run the real-website evaluation on more and global sites, and on real vulnerable apps such as OWASP Juice Shop.</li>
+    <li>Support IIS log files; collect more real website code and validation samples.</li>
+    <li>Add a login so XSS Shield can be deployed online.</li>
+  </ul>
+
+  <div class="keep">
+  <h2>Quick viva answers</h2>
+  <table>
+    <tr><th style="width:170pt">Question</th><th>Short answer</th></tr>
+    <tr><td>Why lower accuracy than the base papers?</td><td>Our test is harder: near-copies kept apart, real website code included. Under the base papers' own protocol our ensemble reaches 99.66% (their method: 98.22%).</td></tr>
+    <tr><td>Why stacking, not Extra Trees?</td><td>Same test accuracy (99.88%); stacking is better on re-encoded attacks (99.81% vs 99.72%) and more consistent on harder tests.</td></tr>
+    <tr><td>Does XSS Shield attack websites?</td><td>No. It makes one normal visit; code in a link is judged from the address and never sent. The tests prove the website receives no attack.</td></tr>
+    <tr><td>How do you know it works on real sites?</td><td>300 real websites: all 216 that opened were judged clean, confirmed on a fresh set; 99.6% of attack links detected without opening them.</td></tr>
+    <tr><td>How is DOM-based XSS found without a browser?</td><td>The # part is judged by the model, and it counts as running when the page's own script reads the address into a sink such as innerHTML or eval.</td></tr>
+    <tr><td>Did you detect passive attacks?</td><td>Passive attacks are handled by prevention: we grade protections and watch our own sites' traffic.</td></tr>
+    <tr><td>Is 0% false alarms realistic?</td><td>Observed on our test set and on 216 real websites; not guaranteed on every website, stated as a limitation.</td></tr>
+    <tr><td>Why no login?</td><td>The prototype listens only on this computer; a login is required before going online.</td></tr>
+  </table>
+  </div>
+</section>
+
+</body>
+</html>

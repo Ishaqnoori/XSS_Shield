@@ -1,0 +1,41 @@
+{
+ "time": "2026-12-02T13:35:07",
+ "model_trained": "2026-12-02T13:31",
+ "seconds": 184,
+ "real_pages": {
+  "sites": 150,
+  "reached": 111,
+  "could_not_open": 39,
+  "clean": 111,
+  "flagged_sites": 0,
+  "clean_rate": 1.0,
+  "segments_checked": 3003,
+  "segments_flagged": 0,
+  "segment_false_alarm_rate": 0.0,
+  "uncertain_segments": 1,
+  "median_fetch_ms": 1146,
+  "median_detect_ms": 91
+ },
+ "links": {
+  "attack_links": {
+   "links": 500,
+   "flagged": 498,
+   "rate": 0.996
+  },
+  "normal_links": {
+   "links": 500,
+   "flagged": 0,
+   "rate": 0.0
+  }
+ },
+ "flagged_pieces": [
+  {
+   "site": "https://www.gst.gov.in/",
+   "where": "<button> event handler",
+   "label": "uncertain",
+   "probability": 0.505,
+   "code": "<button onclick=\"location.href='//services.gst.gov.in/services/login'\" class=\"button\">"
+  }
+ ],
+ "note": "Real pages: one normal visit per site, nothing else sent. Links: analysed from the address only, never opened."
+}
